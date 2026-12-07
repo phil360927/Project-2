@@ -1,20 +1,69 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee Shop</title>
+    <title>Phil&amp;Mulei Cafe | Home</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
 </head>
 
 <body>
 
-    <h1>Welcome to Our Coffee Shop</h1>
-    <button class="btn-solid theme-primary">Test Bootstrap</button>
+    <header>
+        <nav class="navbar md:navbar-expand" aria-label="Main navigation">
+            <div class="container">
+
+                <a class="navbar-brand" href="index.html">Phil&amp;Mulei Cafe</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#menu" aria-controls="menu" aria-label="Open menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <dialog class="drawer drawer-end" id="menu" aria-label="Navigation menu">
+
+                    <div class="drawer-header">
+                        <h2>Menu</h2>
+                        <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+                    </div>
+
+                    <div class="drawer-body gap-3">
+
+                        <div class="navbar-nav md:ms-auto">
+                            <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+                            <a class="nav-link" href="detail.html">Details</a>
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </div>
+
+                        <button class="btn-subtle theme-primary" type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+
+                        <span class="badge theme-primary" role="status">Saved: <span id="savedCount">0</span></span>
+
+                    </div>
+
+                </dialog>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4">
+        <h1>Welcome to Phil&amp;Mulei Cafe</h1>
+        <p>Good coffee, delicious food, and a little happiness in every cup.</p>
+    </main>
+
+    <footer class="site-footer container my-5">
+        <p>&copy; 2026 Phil&amp;Mulei Cafe</p>
+        <a href="contact.html">Contact Us</a>
+    </footer>
 
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
 </body>
 
 </html>
