@@ -91,3 +91,27 @@ if (readBtn) {
         readBtn.setAttribute("aria-expanded", !isHidden);
     });
 }
+
+const message = document.querySelector("#message");
+const charCount = document.querySelector("#charCount");
+
+
+
+if (message) {
+    message.addEventListener("input", () => {
+        charCount.textContent = message.value.length + " / 500 characters";
+    });
+}
+
+const contactForm = document.querySelector("#contactForm");
+const confirmBox = document.querySelector("#confirmBox");
+
+// confirmation after form submission.
+if (contactForm) {
+    contactForm.addEventListener("submit", event => {
+        event.preventDefault();
+        confirmBox.textContent = "Thank you! Your form has been completed.";
+        contactForm.reset();
+        charCount.textContent = "0 / 500 characters";
+    });
+}
