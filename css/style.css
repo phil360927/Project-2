@@ -15,3 +15,90 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
 }
+
+
+:root {
+    --brown: #49362B;
+    --cream: #F5EFE6;
+    --caramel: #C49A76;
+    --white: #FFFFFF;
+    --sage: #DDE5D7;
+    --olive: #43543B;
+    --spacing: 16px;
+    --radius: 12px;
+
+    --bs-primary-base: var(--brown);
+    --bs-primary-bg: var(--brown);
+    --bs-primary-contrast: var(--white);
+    --bs-primary-fg: var(--brown);
+    --bs-primary-fg-emphasis: var(--brown);
+    --bs-primary-bg-subtle: var(--sage);
+    --bs-primary-bg-muted: var(--caramel);
+    --bs-primary-border: var(--caramel);
+    --bs-primary-focus-ring: var(--caramel);
+    --bs-bg-body: var(--cream);
+    --bs-fg-body: var(--brown);
+}
+
+[data-bs-theme="dark"] {
+    --bs-bg-body: #211B18;
+    --bs-fg-body: var(--cream);
+    --bs-primary-fg: var(--cream);
+    --bs-primary-fg-emphasis: var(--white);
+    --bs-primary-bg-subtle: var(--brown);
+}
+
+.navbar {
+    border-bottom: 1px solid var(--caramel);
+}
+
+[data-bs-theme="light"] .navbar {
+    background-color: var(--sage);
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.card {
+    border-radius: var(--radius);
+}
+
+[data-bs-theme="light"] .card {
+    background-color: var(--white);
+}
+
+[data-bs-theme="light"] .btn-subtle.theme-primary {
+    background-color: var(--sage);
+    color: var(--olive);
+}
+
+.save-btn.is-saved {
+    background-color: var(--olive);
+    border-color: var(--olive);
+    color: var(--white);
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing);
+}
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing);
+    border-top: 1px solid var(--caramel);
+    padding: var(--spacing);
+}
+
+[data-bs-theme="light"] .site-footer {
+    background-color: var(--sage);
+}
+
+.site-footer p {
+    margin: 0;
+}
