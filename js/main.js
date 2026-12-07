@@ -13,7 +13,7 @@ function createCard(item) {
                     <p>${item.category} | $${item.price.toFixed(2)}</p>
                     <p>${item.description}</p>
                     <div class="d-flex gap-2 mt-auto">
-                        <a href="detail.html?id=${item.id}" class="btn-subtle theme-primary">Details</a>
+                        <a href="detail.html#item-${item.id}" class="btn-subtle theme-primary">Details</a>
                         <button type="button" class="btn-solid theme-primary save-btn" data-id="${item.id}" aria-pressed="false">Save</button>
                     </div>
                 </div>
@@ -58,5 +58,36 @@ if (menuList) {
         }
 
         savedCount.textContent = savedIds.length;
+    });
+}
+
+
+const detailList = document.querySelector("#detailList");
+
+// Display menu item 
+function itemDetails(item) {
+    return `
+        <section id="item-${item.id}" class="mb-4">
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+            <p>Price: $${item.price}</p>
+            <p>Serving Size: ${item.size}</p>
+        </section>
+    `;
+}
+
+if (detailList) {
+    detailList.innerHTML = items.map(itemDetails).join("");
+}
+
+const readBtn = document.querySelector("#readBtn");
+const moreText = document.querySelector("#moreText");
+
+
+if (readBtn) {
+    readBtn.addEventListener("click", () => {
+        const isHidden = moreText.classList.toggle("d-none");
+        readBtn.textContent = isHidden ? "Read more" : "Show less";
+        readBtn.setAttribute("aria-expanded", !isHidden);
     });
 }
